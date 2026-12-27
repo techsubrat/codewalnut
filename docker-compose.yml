@@ -1,0 +1,29 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+      
+  catalog-service:
+    build: ./catalog-service
+    container_name: catalog-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - mongodb
+    environment:
+      - SPRING_DATA_MONGODB_HOST=mongodb
+      - SPRING_DATA_MONGODB_PORT=27017
+   
+  catalog-ui:
+    build: ./catalog-ui
+    container_name: catalog-ui
+    environment:
+      VITE_CATALOG_TARGET: http://catalog-service:8082
+    ports: ["127.0.0.1:5173:5173"]
+    depends_on: [catalog-service]
+volumes:
+  mongo-data:
