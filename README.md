@@ -18,4 +18,4 @@ In catalog-ui, implemented material-ui for frontend designing. Used debounce sea
 
 Output can be verified in the frontend using URL - http://localhost:5173/ or with swagger UI - http://localhost:8082/swagger-ui/index.html?continue#/catalog-controller/search
 
-
+Used AbortController in UI for cancelling previous API request while searching.
