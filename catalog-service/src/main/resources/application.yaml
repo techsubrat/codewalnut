@@ -1,0 +1,16 @@
+server:
+  port: 8082
+spring:
+    mongodb:
+      host: mongodb
+      port: 27017
+      database: catalog
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  level:
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
